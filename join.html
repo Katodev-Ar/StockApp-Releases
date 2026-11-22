@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Invitación a Nexo POS" />
+  <meta property="og:description" content="Tocá para abrir Nexo POS y unirte directamente a tu comercio." />
+  <title>Unirme a Nexo POS</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #111827;
+      --card-border: rgba(99, 102, 241, 0.28);
+      --indigo: #4f46e5;
+      --indigo-hover: #4338ca;
+      --indigo-soft: rgba(79, 70, 229, 0.14);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --success: #22c55e;
+      --pill-bg: #0b1120;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background:
+        radial-gradient(640px 400px at 50% -10%, rgba(79, 70, 229, 0.28), transparent 70%),
+        radial-gradient(480px 320px at 90% 100%, rgba(56, 189, 248, 0.1), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96), rgba(15, 23, 42, 0.98));
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366f1, #4338ca);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .code-box {
+      background: var(--pill-bg);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .code-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #a5b4fc;
+      margin-bottom: 6px;
+    }
+
+    .code-pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      border-radius: 12px;
+      padding: 8px 18px;
+      word-break: break-all;
+    }
+
+    .code-hint {
+      font-size: 12px;
+      color: var(--subtle);
+      margin-top: 8px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.38);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4f46e5, #4338ca);
+    }
+
+    .btn-secondary {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .btn-secondary.copied {
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #86efac;
+      background: rgba(22, 101, 52, 0.28);
+    }
+
+    .divider {
+      height: 1px;
+      background: rgba(148, 163, 184, 0.14);
+      margin: 18px 0 14px;
+    }
+
+    .apk-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed rgba(129, 140, 248, 0.35);
+      color: #c7d2fe;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .apk-link:hover {
+      background: rgba(79, 70, 229, 0.14);
+      color: #ffffff;
+    }
+
+    .steps {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .steps strong {
+      color: #e2e8f0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-6 9 6v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <path d="M9 22V12h6v10" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Nexo POS</div>
+        <div class="brand-sub">Invitación a comercio</div>
+      </div>
+    </div>
+
+    <h1>Sumate al comercio desde tu celular</h1>
+    <p class="lead" id="lead-text">
+      Tocá el botón principal para abrir Nexo POS con tu invitación cargada automáticamente.
+    </p>
+
+    <section class="code-box" id="code-section">
+      <span class="code-label">Código de invitación</span>
+      <div class="code-pill" id="code-pill">----</div>
+      <p class="code-hint">Válido para 1 solo uso · vence en 7 días</p>
+    </section>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="open-btn" href="nexo://join">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h6v6" />
+          <path d="M10 14L21 3" />
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        </svg>
+        <span>Abrir Nexo POS y Unirme</span>
+      </a>
+
+      <button type="button" class="btn btn-secondary" id="copy-btn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </svg>
+        <span id="copy-label">Copiar código</span>
+      </button>
+    </div>
+
+    <div class="divider"></div>
+
+    <a class="apk-link" href="https://github.com/Katodev-Ar/StockApp-Releases/releases/latest" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      <span>Descargar última versión de Nexo POS (.APK)</span>
+    </a>
+
+    <div class="steps">
+      <strong>¿No se abrió automáticamente?</strong><br />
+      1. Si aún no tenés la app, descargá el <strong>.APK</strong> arriba e instalalo.<br />
+      2. Si ya la tenés instalada, tocá <strong>Abrir Nexo POS y Unirme</strong> o copiá el código y pegalo en <em>"Unirme a un comercio"</em> dentro de la app.
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = params.get('code') || params.get('invite') || '';
+      var code = raw.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+
+      var releaseUrl = 'https://github.com/Katodev-Ar/StockApp-Releases/releases/latest';
+      var nexoUrl = code
+        ? 'nexo://join?code=' + encodeURIComponent(code)
+        : 'nexo://join';
+      var intentUrl = code
+        ? 'intent://join?code=' + encodeURIComponent(code) + '#Intent;scheme=nexo;package=com.stockapp.mobile;S.browser_fallback_url=' + encodeURIComponent(releaseUrl) + ';end'
+        : 'intent://join#Intent;scheme=nexo;package=com.stockapp.mobile;S.browser_fallback_url=' + encodeURIComponent(releaseUrl) + ';end';
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+
+      var openBtn = document.getElementById('open-btn');
+      var copyBtn = document.getElementById('copy-btn');
+      var copyLabel = document.getElementById('copy-label');
+      var codeSection = document.getElementById('code-section');
+      var codePill = document.getElementById('code-pill');
+      var leadText = document.getElementById('lead-text');
+
+      openBtn.setAttribute('href', isAndroid ? intentUrl : nexoUrl);
+
+      if (code) {
+        codePill.textContent = code;
+      } else {
+        codeSection.classList.add('hidden');
+        copyBtn.classList.add('hidden');
+        leadText.textContent = 'No se encontró un código en el enlace. Podés abrir Nexo POS o pedirle un enlace nuevo al administrador.';
+      }
+
+      function markCopied() {
+        copyBtn.classList.add('copied');
+        copyLabel.textContent = '¡Código copiado!';
+        setTimeout(function () {
+          copyBtn.classList.remove('copied');
+          copyLabel.textContent = 'Copiar código';
+        }, 2500);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        if (!code) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(markCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+
+      function fallbackCopy() {
+        var area = document.createElement('textarea');
+        area.value = code;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand('copy');
+          markCopied();
+        } catch (e) {}
+        document.body.removeChild(area);
+      }
+
+      if (isMobile) {
+        setTimeout(function () {
+          window.location.href = nexoUrl;
+        }, 120);
+      }
+    })();
+  </script>
+</body>
+</html>
