@@ -1,5 +1,6 @@
 name: Entrega del APK 1.2.66
 on:
+  workflow_dispatch:
   push:
     branches: [codex/deliver-android-1.2.66]
 permissions:
