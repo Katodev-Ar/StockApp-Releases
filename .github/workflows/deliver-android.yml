@@ -1,0 +1,36 @@
+name: Entrega del APK 1.2.72
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/deliver-android-1.2.72]
+permissions:
+  contents: write
+concurrency:
+  group: deliver-android-1.2.72
+  cancel-in-progress: false
+jobs:
+  upload-draft-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Reconstituir y verificar el APK
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          cat "$GITHUB_WORKSPACE"/delivery/CORVEX-v1.2.72.apk.part-* > CORVEX-v1.2.72.apk
+          sha256sum --check "$GITHUB_WORKSPACE/delivery/SHA256SUMS-1.2.72.txt"
+          md5sum --check "$GITHUB_WORKSPACE/delivery/MD5SUMS-1.2.72.txt"
+      - name: Subir assets al borrador existente
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Katodev-Ar/StockApp-Releases
+        run: |
+          draft_state="$(gh release view v1.2.72 --json isDraft --jq '.isDraft')"
+          if [[ "$draft_state" != true ]]; then
+            echo 'Se esperaba un borrador; no se modificó una publicación existente.' >&2
+            exit 1
+          fi
+          gh release upload v1.2.72 "$RUNNER_TEMP/CORVEX-v1.2.72.apk" "$GITHUB_WORKSPACE/delivery/SHA256SUMS-1.2.72.txt" "$GITHUB_WORKSPACE/delivery/MD5SUMS-1.2.72.txt"
+          gh release view v1.2.72 --json assets --jq '.assets[] | {name, size, state, digest}'
