@@ -1,0 +1,24 @@
+name: Entrega de CORVEX 1.2.74
+on:
+  push:
+    branches: [codex/deliver-android-1.2.74]
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verificar y subir al borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Katodev-Ar/StockApp-Releases
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          cat "$GITHUB_WORKSPACE"/delivery/CORVEX-v1.2.74.apk.part-* > CORVEX-v1.2.74.apk
+          sha256sum -c "$GITHUB_WORKSPACE/delivery/SHA256SUMS-1.2.74.txt"
+          md5sum -c "$GITHUB_WORKSPACE/delivery/MD5SUMS-1.2.74.txt"
+          [[ "$(gh release view v1.2.74 --json isDraft --jq .isDraft)" == true ]]
+          gh release upload v1.2.74 CORVEX-v1.2.74.apk "$GITHUB_WORKSPACE/delivery/SHA256SUMS-1.2.74.txt" "$GITHUB_WORKSPACE/delivery/MD5SUMS-1.2.74.txt"
